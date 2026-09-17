@@ -64,8 +64,8 @@ function Home() {
 
   const popularBirds = [
     { 
-      name: 'Upcoming Champion', 
-      image: new URL('../assets/LoveBirds/41.jpg', import.meta.url).href,
+      name: 'Champion', 
+      image: new URL('../assets/LoveBirds/Image-2026-01.jpg', import.meta.url).href,
       badge: 'Title Holder',
       badgeColor: 'bg-orange-500',
       description: 'Upcoming Title Holder - Exceptional beauty and quality, ready to take the crown.', 
@@ -74,7 +74,7 @@ function Home() {
     },
    { 
       name: 'Opaline Fischer Violet Pied', 
-      image: new URL('../assets/LoveBirds/45.jpg', import.meta.url).href,
+      image: new URL('../assets/LoveBirds/Image-2026-04.jpg', import.meta.url).href,
       badge: 'Exotic Pair',
       badgeColor: 'bg-purple-500',
       description: 'A stunning pair featuring a Green Opaline Fischer and a Violet Pied mutation, both showcasing perfect eye-rings.', 
@@ -83,7 +83,7 @@ function Home() {
     },
     { 
       name: 'perblue opaline', 
-      image: new URL('../assets/LoveBirds/51.jpg', import.meta.url).href,
+      image: new URL('../assets/LoveBirds/Image-2026-05.jpg', import.meta.url).href,
       badge: 'Best in Show',
       badgeColor: 'bg-yellow-500',
       description: 'Quality perblue opaline baby ( Mango Head)', 
@@ -92,7 +92,7 @@ function Home() {
     },
     { 
       name: 'Perblue fisher', 
-      image: new URL('../assets/LoveBirds/birds3.jpg', import.meta.url).href,
+      image: new URL('../assets/LoveBirds/Image-2026-03.jpg', import.meta.url).href,
       badge: 'Elite Selection',
       badgeColor: 'bg-yellow-400',
       description: 'A vibrant mutation featuring a solid bright yellow body, a striking deep red mask, and the signature bold white eye-ring.', 
@@ -101,7 +101,7 @@ function Home() {
     },
    { 
   name: 'Green opaline', 
-  image: new URL('../assets/LoveBirds/Birds35.jpg', import.meta.url).href,
+  image: new URL('../assets/LoveBirds/Image-2026-02.jpg', import.meta.url).href,
   badge: 'Wild Type',
   badgeColor: 'bg-green-600',
   description: 'Classic wild-type green opaline with a bright orange-red mask and bold white eye-ring', 
@@ -110,7 +110,7 @@ function Home() {
 },
 { 
   name: 'Parblue Fischer', 
-  image: new URL('../assets/LoveBirds/44.jpg', import.meta.url).href,
+  image: new URL('../assets/LoveBirds/Image-2026-07.jpg', import.meta.url).href,
   badge: 'Exotic Pastel',
   badgeColor: 'bg-blue-500',
   description: 'A beautiful blue-series mutation with a soft yellow-to-peach mask, turquoise/cobalt body feathers, and a prominent white eye-ring.', 
