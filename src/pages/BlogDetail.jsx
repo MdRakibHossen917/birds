@@ -1,154 +1,16 @@
 import { Helmet } from 'react-helmet-async'
 import { useParams, Link } from 'react-router'
-import { useState, useEffect } from 'react'
-import SkeletonLoader from '../components/SkeletonLoader.jsx'
+import { FaWhatsapp, FaCheck, FaClock } from 'react-icons/fa'
+import { blogPosts } from '../data/blogPosts.js'
 
 function BlogDetail() {
   const { id } = useParams()
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    setLoading(true)
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 1000)
-    return () => clearTimeout(timer)
-  }, [id])
-  
-  const blogPosts = {
-    1: {
-      id: 1,
-      title: 'Quality green Fisher',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/ycgrQf3s/600338437-852980050653953-3439632037202857044-n-1.jpg',
-      nfs: true,
-      fullContent: `The Quality Green Fisher lovebird is one of the most sought-after color mutations in the lovebird breeding community. This exceptional bird showcases a brilliant green coloration that is both vibrant and consistent throughout its plumage.
-
-## Characteristics
-
-The Green Fisher mutation is characterized by its stunning emerald-green body coloration, which is more intense and saturated than standard green lovebirds. The bird features a beautiful contrast between its green body and the characteristic Fischer's lovebird facial pattern, creating a visually striking appearance.
-
-## Genetic Traits
-
-This particular mutation requires specific genetic combinations to achieve the quality green coloration. Breeders must carefully select parent birds with the correct genetic makeup to produce this exceptional color variety. The quality of the green pigmentation can vary, and the bird shown here represents the premium quality standard.
-
-## Care and Maintenance
-
-Quality Green Fisher lovebirds require the same care as other lovebird species, but special attention should be paid to maintaining their vibrant coloration through proper nutrition. A diet rich in beta-carotene and other color-enhancing nutrients helps maintain the intensity of the green pigmentation.
-
-## Breeding Considerations
-
-Breeding Quality Green Fisher lovebirds requires expertise in color genetics. Successful breeders understand the inheritance patterns and can predict the outcomes of specific pairings. This particular bird represents the pinnacle of quality in the Green Fisher mutation.
-
-## Availability
-
-This bird is currently marked as NFS (Not For Sale) and is part of our breeding program. It represents the high standards we maintain at HK Aviary BD for producing exceptional quality lovebirds.`
-    },
-    2: {
-      id: 2,
-      title: 'Split split and split',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/3yDyg6Hy/596822923-848867471065211-2203380465008517511-n.jpg',
-      nfs: true,
-      fullContent: `The "Split split and split" refers to a lovebird that carries multiple recessive mutations in a split (heterozygous) state. This genetic combination is highly valued by breeders because it allows for the production of various color mutations in future generations.
-
-## Understanding Split Genetics
-
-A "split" bird carries a recessive gene mutation without visually expressing it. When a bird is described as "split split and split," it means it carries three different recessive mutations simultaneously. These mutations can be passed on to offspring, potentially creating new and exciting color combinations.
-
-## Common Split Combinations
-
-This particular bird may carry splits for mutations such as:
-- Blue mutation
-- Lutino mutation
-- Opaline mutation
-- Or other popular color mutations
-
-The specific combinations depend on the genetic testing and breeding history of the parent birds.
-
-## Breeding Potential
-
-Birds with multiple splits are extremely valuable in breeding programs because they can produce various color mutations when paired with appropriate mates. Breeders carefully track these genetic combinations to predict breeding outcomes and create desired color varieties.
-
-## Visual Appearance
-
-While the bird may appear normal in color, the genetic potential hidden within makes it a breeding gem. Experienced breeders can identify split birds through genetic testing or careful observation of breeding results.
-
-## Importance in Breeding Programs
-
-At HK Aviary BD, we maintain detailed genetic records of all our breeding birds. Split birds are essential for expanding our color mutation program and producing the diverse range of lovebird varieties that enthusiasts seek.
-
-## Care Requirements
-
-Split birds require the same excellent care as any other lovebird. Proper nutrition, housing, and veterinary care ensure they remain healthy and productive members of our breeding program.`
-    },
-    3: {
-      id: 3,
-      title: 'Blue euwing Opaline',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/VpLv0DsF/558169051-793255899959702-6165382997387845026-n.jpg',
-      nfs: true,
-      fullContent: `The Blue Euwing Opaline lovebird represents one of the most beautiful and complex color mutations in the lovebird world. This bird combines three distinct mutations: Blue, Euwing (European Clearwing), and Opaline, creating a truly exceptional appearance.
-
-## Mutation Breakdown
-
-**Blue Mutation**: Removes the yellow pigment (psittacin), resulting in a blue base color.
-
-**Euwing (European Clearwing)**: Creates a lighter, more diluted body color while maintaining deeper colors on the flight feathers and tail.
-
-**Opaline**: Alters the feather pattern, creating a V-shaped pattern on the back and changing the head coloration.
-
-## Visual Characteristics
-
-This combination produces a lovebird with:
-- A light blue to powder blue body color
-- Deeper blue flight feathers and tail (characteristic of Euwing)
-- Modified feather patterns typical of Opaline mutation
-- A unique and elegant overall appearance
-
-## Genetic Complexity
-
-Producing a Blue Euwing Opaline requires careful genetic planning. All three mutations must be present and properly combined:
-- The bird must be homozygous or heterozygous for blue
-- Must carry the Euwing mutation
-- Must carry the Opaline mutation
-
-This genetic combination is relatively rare and requires experienced breeders to achieve consistently.
-
-## Breeding Challenges
-
-Breeding Blue Euwing Opaline lovebirds presents several challenges:
-- All three mutations must be present in the breeding pair
-- Understanding inheritance patterns is crucial
-- Some combinations may produce unexpected results
-- Requires multiple generations of careful breeding
-
-## Rarity and Value
-
-Due to the genetic complexity and visual appeal, Blue Euwing Opaline lovebirds are highly valued among collectors and breeders. They represent the pinnacle of color mutation breeding in lovebirds.
-
-## Care and Health
-
-Like all lovebirds, these birds require:
-- Proper nutrition with color-enhancing supplements
-- Adequate space for exercise
-- Mental stimulation through toys and interaction
-- Regular health check-ups
-- Clean living environment
-
-## Our Breeding Program
-
-At HK Aviary BD, we specialize in producing high-quality color mutations like the Blue Euwing Opaline. This bird represents our commitment to excellence in lovebird breeding and genetic diversity.`
-    }
-  }
-
-  const post = blogPosts[id] || blogPosts[1]
+  const numericId = Number(id)
+  const post = blogPosts.find((item) => item.id === numericId) || blogPosts[0]
+  const relatedPosts = blogPosts.filter((item) => item.id !== post.id).slice(0, 3)
 
   const parseContent = (content) => {
-    const sections = content.split('\n\n## ').map((section, index) => {
+    return content.split('\n\n## ').map((section, index) => {
       if (index === 0) {
         return { type: 'paragraph', content: section.trim() }
       }
@@ -156,100 +18,128 @@ At HK Aviary BD, we specialize in producing high-quality color mutations like th
       return {
         type: 'section',
         heading: heading.trim(),
-        content: rest.join('\n').trim()
+        content: rest.join('\n').trim(),
       }
     })
-
-    return sections
   }
 
   const contentSections = parseContent(post.fullContent)
+  const whatsappText = encodeURIComponent(
+    `Assalamu Alaikum HK Aviary BD, I just read "${post.title}" and have a question about lovebird care / mutations.`
+  )
 
   return (
     <>
       <Helmet>
         <title>{post.title} - HK Aviary BD | Blog Details</title>
-        <meta name="description" content={post.fullContent.substring(0, 160)} />
+        <meta name="description" content={post.excerpt} />
       </Helmet>
-      <div className="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen py-12">
+
+      <div className="bg-[#FAF9F6] min-h-screen py-10 md:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link 
+          <Link
             to="/blogs"
-            className="inline-flex items-center text-blue-600 hover:text-orange-500 mb-8 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E4D3B] hover:text-[#C86D51] mb-8 transition-colors"
           >
-            <span className="mr-2">←</span>
-            Back to Blogs
+            <span>←</span>
+            <span>Back to Blogs</span>
           </Link>
 
-          {loading ? (
-            <div>
-              <SkeletonLoader type="gallery" count={1} className="mb-8" />
-              <div className="bg-white rounded shadow-xl p-8">
-                <SkeletonLoader type="header" count={1} className="mb-6" />
-                <SkeletonLoader type="text" count={1} className="mb-8" />
-                <SkeletonLoader type="text" count={3} />
-              </div>
+          <article className="bg-white border border-[#E8E3DA] rounded-3xl overflow-hidden mb-10">
+            <div className="aspect-[16/10] w-full overflow-hidden bg-[#F3EFE8]">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="w-full h-full object-cover"
+              />
             </div>
-          ) : (
-            <>
-          <div className="mb-8 rounded overflow-hidden shadow-2xl">
-            <img 
-              src={post.image} 
-              alt={post.title}
-              className="w-full h-96 object-cover"
-            />
-          </div>
 
-          <div className="bg-white rounded shadow-xl p-8 mb-8">
-            <div className="flex flex-wrap items-center gap-4 mb-6">
-              <span className="bg-blue-100 text-blue-600 text-sm font-bold px-4 py-2 rounded-full">
-                {post.category}
-              </span>
-              {post.nfs && (
-                <span className="bg-red-500 text-white text-sm font-bold px-4 py-2 rounded-full">
-                  NFS
+            <div className="p-6 sm:p-10 border-b border-[#E8E3DA]">
+              <div className="flex flex-wrap items-center gap-3 mb-5">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] font-semibold px-3 py-1 rounded-full bg-[#1E4D3B]/10 text-[#1E4D3B]">
+                  {post.category}
                 </span>
-              )}
-              <span className="text-gray-500 text-sm font-medium">
-                {post.date}
-              </span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-black mb-6">
-              {post.title}
-            </h1>
-          </div>
+                {post.nfs && (
+                  <span className="font-mono text-xs uppercase tracking-[0.1em] font-semibold px-3 py-1 rounded-full bg-[#C86D51]/12 text-[#B05A40]">
+                    NFS
+                  </span>
+                )}
+                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#4A5550]">
+                  <FaClock className="w-3 h-3 text-[#C86D51]" />
+                  {post.readingTime}
+                </span>
+                <span className="font-mono text-xs text-[#4A5550]">{post.date}</span>
+              </div>
 
-          <div className="bg-white rounded shadow-xl p-8 mb-8">
-            <div className="prose prose-lg max-w-none">
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141C19] tracking-tight mb-3">
+                {post.title}
+              </h1>
+
+              <p className="font-mono text-xs text-[#4A5550]">{post.author}</p>
+            </div>
+
+            <div className="p-6 sm:p-10 space-y-8">
+              {post.takeaways && post.takeaways.length > 0 && (
+                <div className="bg-[#FAF9F6] border border-[#E8E3DA] rounded-2xl p-5 sm:p-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#1E4D3B] font-semibold mb-3.5">
+                    Key Aviary Takeaways
+                  </p>
+                  <ul className="space-y-2.5">
+                    {post.takeaways.map((point) => (
+                      <li key={point} className="flex items-start gap-3 text-sm sm:text-base text-[#141C19]">
+                        <span className="w-5 h-5 rounded-full bg-[#1E4D3B]/10 text-[#1E4D3B] flex items-center justify-center shrink-0 mt-0.5">
+                          <FaCheck className="w-2.5 h-2.5" />
+                        </span>
+                        <span className="leading-relaxed">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {contentSections.map((section, index) => (
-                <div key={index} className="mb-8">
+                <div key={index}>
                   {section.type === 'paragraph' && (
-                    <p className="text-base sm:text-lg md:text-xl text-gray-700 leading-relaxed mb-6 whitespace-pre-line">
+                    <p className="text-base sm:text-lg text-[#4A5550] leading-relaxed whitespace-pre-line">
                       {section.content}
                     </p>
                   )}
                   {section.type === 'section' && (
-                    <>
-                      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-4 mt-8 first:mt-0">
+                    <div>
+                      <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#141C19] mb-4">
                         {section.heading}
                       </h2>
-                      <div className="text-base sm:text-lg text-gray-700 leading-relaxed whitespace-pre-line">
+                      <div className="text-base sm:text-lg text-[#4A5550] leading-relaxed space-y-3">
                         {section.content.split('\n').map((line, lineIndex) => {
                           if (line.startsWith('- ') || line.startsWith('* ')) {
+                            const text = line.substring(2)
+                            const parts = text.split('**')
                             return (
-                              <div key={lineIndex} className="flex items-start mb-2 ml-4">
-                                <span className="text-blue-600 mr-2">•</span>
-                                <span>{line.substring(2)}</span>
+                              <div key={lineIndex} className="flex items-start gap-3 pl-2">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#C86D51] mt-2.5 shrink-0" />
+                                <span>
+                                  {parts.map((part, partIndex) =>
+                                    partIndex % 2 === 1 ? (
+                                      <strong key={partIndex} className="text-[#141C19] font-semibold">
+                                        {part}
+                                      </strong>
+                                    ) : (
+                                      <span key={partIndex}>{part}</span>
+                                    )
+                                  )}
+                                </span>
                               </div>
                             )
                           }
                           if (line.includes('**')) {
                             const parts = line.split('**')
                             return (
-                              <p key={lineIndex} className="mb-4">
-                                {parts.map((part, partIndex) => 
+                              <p key={lineIndex}>
+                                {parts.map((part, partIndex) =>
                                   partIndex % 2 === 1 ? (
-                                    <strong key={partIndex} className="text-gray-900 font-semibold">{part}</strong>
+                                    <strong key={partIndex} className="text-[#141C19] font-semibold">
+                                      {part}
+                                    </strong>
                                   ) : (
                                     <span key={partIndex}>{part}</span>
                                   )
@@ -257,19 +147,58 @@ At HK Aviary BD, we specialize in producing high-quality color mutations like th
                               </p>
                             )
                           }
-                          return line.trim() ? (
-                            <p key={lineIndex} className="mb-4">{line}</p>
-                          ) : null
+                          return line.trim() ? <p key={lineIndex}>{line}</p> : null
                         })}
                       </div>
-                    </>
+                    </div>
                   )}
                 </div>
               ))}
+
+              <div className="bg-[#FAF9F6] border border-[#E8E3DA] rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#C86D51] font-semibold mb-1">
+                    Have a Bird or Care Question?
+                  </p>
+                  <p className="font-heading text-lg font-bold text-[#141C19]">
+                    Message HK Aviary BD on WhatsApp
+                  </p>
+                </div>
+                <a
+                  href={`https://wa.me/8801737149420?text=${whatsappText}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#1E4D3B] text-white px-5 py-3 rounded-full font-semibold text-sm hover:bg-[#163B2D] transition-colors shrink-0"
+                >
+                  <FaWhatsapp className="w-4 h-4" />
+                  <span>Ask on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <div>
+            <h2 className="font-heading text-2xl font-bold text-[#141C19] mb-5">
+              More from HK Aviary BD
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {relatedPosts.map((related) => (
+                <Link
+                  key={related.id}
+                  to={`/blog/${related.id}`}
+                  className="group bg-white border border-[#E8E3DA] hover:border-[#C86D51]/70 rounded-2xl p-4 transition-colors flex flex-col"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#1E4D3B] font-semibold mb-2">
+                    {related.category}
+                  </span>
+                  <h3 className="font-heading text-base font-bold text-[#141C19] group-hover:text-[#C86D51] transition-colors line-clamp-2 mb-2 flex-grow">
+                    {related.title}
+                  </h3>
+                  <span className="font-mono text-xs text-[#4A5550]">{related.readingTime}</span>
+                </Link>
+              ))}
             </div>
           </div>
-            </>
-          )}
         </div>
       </div>
     </>
@@ -277,4 +206,3 @@ At HK Aviary BD, we specialize in producing high-quality color mutations like th
 }
 
 export default BlogDetail
-

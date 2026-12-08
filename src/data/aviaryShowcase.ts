@@ -1,0 +1,108 @@
+import type { AviaryShowcaseItem } from '@/components/ui/aviary-conveyor-showcase'
+
+export const aviaryShowcaseItems: AviaryShowcaseItem[] = [
+  {
+    id: 'parblue-fischer',
+    name: 'Parblue Fischer',
+    category: 'Blue-Series Mutation',
+    scientificName: 'Agapornis fischeri',
+    status: 'Exotic Pastel',
+    image: new URL('../assets/LoveBirds/Image-2026-07.jpg', import.meta.url).href,
+    description:
+      'Partial blue-series Fischer mutation showcasing a soft yellow-to-peach mask, luminous turquoise-cobalt body plumage, and bold unbroken white eye-rings.',
+    traits: ['Soft Peach Mask', 'Turquoise-Cobalt Body', 'Bold White Eye-Ring'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/parblue-fischer',
+  },
+  {
+    id: 'blue-euwing-opaline',
+    name: 'Blue Euwing Opaline',
+    category: 'Triple Mutation',
+    scientificName: 'Agapornis fischeri',
+    status: 'Show Lineage',
+    image: new URL('../assets/LoveBirds/VioleteuwingOpaline.jpg', import.meta.url).href,
+    description:
+      'Rare stacked mutation uniting Blue psittacin removal, Euwing flight contrast, and smooth Opaline hood-and-mantle patterning.',
+    traits: ['Blue + Euwing + Opaline', 'High-Contrast Flights', 'V-Back Pattern'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/blog/3',
+  },
+  {
+    id: 'quality-green-fischer',
+    name: 'Quality Green Fischer',
+    category: 'Wild-Type Standard',
+    scientificName: 'Agapornis fischeri',
+    status: 'Breeding Core',
+    image: new URL('../assets/LoveBirds/Image-2026-02.jpg', import.meta.url).href,
+    description:
+      'Deep emerald-green plumage paired with a crisp fiery orange-red mask—our foundational benchmark for frame size, feather density, and vigor.',
+    traits: ['Saturated Emerald Green', 'Sharp Mask Boundary', 'Strong Frame Size'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/standard-green',
+  },
+  {
+    id: 'opaline-fischer-violet-pied',
+    name: 'Opaline Fischer Violet Pied',
+    category: 'Bonded Exotic Pair',
+    scientificName: 'Agapornis fischeri',
+    status: 'Pair Highlight',
+    image: new URL('../assets/LoveBirds/Image-2026-04.jpg', import.meta.url).href,
+    description:
+      'A harmoniously matched pairing uniting Green Opaline Fischer and Violet Pied mutations with clean eye-rings and balanced posture.',
+    traits: ['Violet Pied & Opaline', 'Symmetrical Pied Markings', 'Bonded Breeding Pair'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/4',
+  },
+  {
+    id: 'split-line-lovebird',
+    name: 'Split Line Lovebird',
+    category: 'Multi-Split Genetics',
+    scientificName: 'Agapornis fischeri',
+    status: 'Pedigree Stock',
+    image: new URL('../assets/LoveBirds/birds5.jpg', import.meta.url).href,
+    description:
+      'Carefully banded breeder carrying documented recessive and sex-linked splits, unlocking diverse color outcomes across planned clutches.',
+    traits: ['Verified Banded Lineage', 'Multi-Split Potential', 'Strong Parental Care'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/blog/2',
+  },
+  {
+    id: '2025-champion-line',
+    name: '2025 Rare Mutation Champion Line',
+    category: 'Championship Lineage',
+    scientificName: 'Agapornis',
+    status: '2025 Champion',
+    image: new URL('../assets/LoveBirds/Image-2026-01.jpg', import.meta.url).href,
+    description:
+      'Bred from our Rare Mutation Category Champion bloodline honored at the Love Bird Championship Bangladesh 2025.',
+    traits: ['2025 National Champion Line', 'Tight Show Plumage', 'Calm Perch Presence'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/2',
+  },
+  {
+    id: 'perblue-opaline-mango-head',
+    name: 'Perblue Opaline (Mango Head)',
+    category: 'Select Juvenile',
+    scientificName: 'Agapornis',
+    status: 'Best in Show',
+    image: new URL('../assets/LoveBirds/Image-2026-05.jpg', import.meta.url).href,
+    description:
+      'Vibrant Mango-Head Perblue Opaline displaying warm apricot-amber head saturation and luminous aqua body tones.',
+    traits: ['Mango Head Coloration', 'Smooth Opaline Hood', 'Clean Feather Finish'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/5',
+  },
+  {
+    id: 'lutino-fischer-selection',
+    name: 'Perblue Fisher (Lutino Line)',
+    category: 'Elite Selection',
+    scientificName: 'Agapornis fischeri',
+    status: 'Show Grade',
+    image: new URL('../assets/LoveBirds/Image-2026-03.jpg', import.meta.url).href,
+    description:
+      'Solid bright yellow body paired with a rich crimson mask and crisp white eye-ring, conditioned under natural morning light.',
+    traits: ['Bright Yellow Body', 'Deep Red Mask', 'Conditioned Plumage'],
+    origin: 'HK Aviary BD · Holan, Samsu Garage, Dhaka',
+    detailLink: '/lovebird/lutino-fischer',
+  },
+]

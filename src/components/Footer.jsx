@@ -1,125 +1,177 @@
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { FaFacebook, FaWhatsapp, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa'
 
 function Footer() {
+  const [email, setEmail] = useState('')
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleSubscribe = (e) => {
+    e.preventDefault()
+    if (!email.trim()) return
+    setSubscribed(true)
+    setEmail('')
+  }
+
   return (
-    <footer className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 lg:gap-12">
-          <div className="md:col-span-1">
-            <div className="flex items-center mb-4 md:mb-6 gap-3">
-              <img 
-                src="/logo.png" 
-                alt="HK Aviary BD Logo" 
-                className="h-10 md:h-12 w-auto object-contain"
+    <footer className="bg-[#111815] text-[#FAF9F6] border-t border-[#222E29]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-16 lg:py-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          <div className="lg:col-span-4 space-y-5">
+            <Link to="/" className="inline-flex items-center gap-3 group">
+              <img
+                src="/logo.png"
+                alt="HK Aviary BD Logo"
+                className="h-10 md:h-11 w-auto object-contain"
               />
-              <h3 className="text-xl md:text-2xl font-bold text-orange-500">
-                HK Aviary BD
-              </h3>
-            </div>
-            <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-6 md:mb-8">
-              Your trusted source for bird information, care guides, and conservation efforts. 
-              Join our community of bird enthusiasts.
+              <div>
+                <h3 className="font-heading text-xl font-bold text-[#FAF9F6] group-hover:text-[#C86D51] transition-colors">
+                  HK Aviary BD
+                </h3>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9AA6A0]">
+                  Purely Lovebirds
+                </p>
+              </div>
+            </Link>
+
+            <p className="text-sm leading-relaxed text-[#A8B4AE] max-w-sm">
+              Your trusted source for lovebird mutations, ethical aviculture, care guides, and conservation education from Dhaka, Bangladesh.
             </p>
-            <div className="flex space-x-4">
-              <a 
-                href="https://www.facebook.com/profile.php?id=100078258962488" 
+
+            <div className="flex items-center gap-3 pt-1">
+              <a
+                href="https://www.facebook.com/profile.php?id=100078258962488"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-blue-600 transition-all duration-300 transform hover:scale-110"
+                className="w-10 h-10 rounded-full bg-[#1B2420] border border-[#2A3731] text-[#D7DFDA] flex items-center justify-center hover:bg-[#C86D51] hover:border-[#C86D51] hover:text-white transition-colors duration-200"
                 aria-label="Facebook"
               >
-                <FaFacebook className="w-5 h-5" />
+                <FaFacebook className="w-4 h-4" />
               </a>
-              <a 
+              <a
                 href="https://wa.me/8801737149420"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center hover:bg-green-500 transition-all duration-300 transform hover:scale-110"
+                className="w-10 h-10 rounded-full bg-[#1B2420] border border-[#2A3731] text-[#D7DFDA] flex items-center justify-center hover:bg-[#1E4D3B] hover:border-[#1E4D3B] hover:text-white transition-colors duration-200"
                 aria-label="WhatsApp"
               >
-                <FaWhatsapp className="w-5 h-5" />
+                <FaWhatsapp className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-6 md:gap-10 lg:gap-12 md:col-span-2 lg:col-span-2">
-            <div>
-              <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6 text-white">Quick Links</h3>
-              <ul className="space-y-2 md:space-y-3">
-                <li>
-                  <Link to="/" className="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-0.5 bg-blue-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    Home
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/blogs" className="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-0.5 bg-blue-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    Blogs
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/award" className="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-0.5 bg-blue-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    Award
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/about-us" className="text-gray-400 hover:text-white transition-all duration-300 flex items-center group">
-                    <span className="w-0 group-hover:w-2 h-0.5 bg-blue-500 mr-0 group-hover:mr-2 transition-all duration-300"></span>
-                    About us
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6 text-white">Contact Us</h3>
-              <ul className="space-y-2 md:space-y-3 text-sm md:text-base text-gray-400">
-                <li className="flex items-start">
-                  <FaEnvelope className="mr-3 mt-1 flex-shrink-0 w-4 h-4 md:w-5 md:h-5" />
-                  <a href="mailto:hkaviarybd@gmail.com" className="hover:text-white transition-colors break-all">hkaviarybd@gmail.com</a>
-                </li>
-                <li className="flex items-start">
-                  <FaPhone className="mr-3 mt-1 flex-shrink-0 w-4 h-4 md:w-5 md:h-5" />
-                  <a href="tel:+8801737149420" className="hover:text-white transition-colors">01737-149420</a>
-                </li>
-                <li className="flex items-start">
-                  <FaMapMarkerAlt className="mr-3 mt-1 flex-shrink-0 w-4 h-4 md:w-5 md:h-5" />
-                  <span>Holan, Samsu Garage, Dhaka</span>
-                </li>
-              </ul>
-            </div>
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-[#C86D51] mb-5">
+              Quick Links
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link to="/" className="text-[#C5CFC9] hover:text-white transition-colors inline-flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C86D51] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>Home</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/blogs" className="text-[#C5CFC9] hover:text-white transition-colors inline-flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C86D51] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>Blogs</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/award" className="text-[#C5CFC9] hover:text-white transition-colors inline-flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C86D51] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>Award</span>
+                </Link>
+              </li>
+              <li>
+                <Link to="/about-us" className="text-[#C5CFC9] hover:text-white transition-colors inline-flex items-center gap-2 group">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#C86D51] opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span>About Us</span>
+                </Link>
+              </li>
+            </ul>
           </div>
 
-          <div>
-            <h3 className="text-lg md:text-xl font-bold mb-4 md:mb-6 text-white">Newsletter</h3>
-            <p className="text-sm md:text-base text-gray-400 mb-4 md:mb-6">
-              Subscribe to get updates on new bird species and care tips.
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-[#C86D51] mb-5">
+              Contact Us
+            </h3>
+            <ul className="space-y-3.5 text-sm text-[#C5CFC9]">
+              <li className="flex items-start gap-3">
+                <FaEnvelope className="w-4 h-4 mt-0.5 text-[#C86D51] shrink-0" />
+                <a
+                  href="mailto:hkaviarybd@gmail.com"
+                  className="hover:text-white transition-colors break-all"
+                >
+                  hkaviarybd@gmail.com
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <FaPhone className="w-4 h-4 mt-0.5 text-[#C86D51] shrink-0" />
+                <a
+                  href="tel:+8801737149420"
+                  className="font-mono hover:text-white transition-colors"
+                >
+                  01737-149420
+                </a>
+              </li>
+              <li className="flex items-start gap-3">
+                <FaMapMarkerAlt className="w-4 h-4 mt-0.5 text-[#C86D51] shrink-0" />
+                <span>Holan, Samsu Garage, Dhaka</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="lg:col-span-3">
+            <h3 className="font-mono text-xs uppercase tracking-[0.16em] font-semibold text-[#C86D51] mb-5">
+              Newsletter
+            </h3>
+            <p className="text-sm text-[#A8B4AE] leading-relaxed mb-4">
+              Subscribe to receive updates on new lovebird mutations and care guides.
             </p>
-            <div className="flex flex-col space-y-3">
-              <input 
-                type="email" 
-                placeholder="Your email" 
-                className="bg-gray-700 text-white px-4 py-3 rounded-lg text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+            <form onSubmit={handleSubscribe} className="space-y-2.5">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  if (subscribed) setSubscribed(false)
+                }}
+                placeholder="you@example.com"
+                required
+                aria-label="Email address for newsletter"
+                className="w-full bg-[#1B2420] border border-[#2A3731] text-white placeholder-[#7D8A83] px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:border-[#C86D51] transition-colors"
               />
-              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold text-sm md:text-base hover:bg-orange-500 transition-all duration-300 transform hover:scale-105">
+              <button
+                type="submit"
+                className="w-full bg-[#C86D51] text-white px-5 py-2.5 rounded-xl font-semibold text-sm hover:bg-[#B05A40] transition-colors duration-200 cursor-pointer"
+              >
                 Subscribe
               </button>
-            </div>
+              {subscribed && (
+                <p className="font-mono text-xs text-[#7DD3AF] pt-1">
+                  Thank you for subscribing to HK Aviary BD updates.
+                </p>
+              )}
+            </form>
           </div>
         </div>
 
-        <div className="border-t border-gray-700 mt-8 md:mt-12 pt-6 md:pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm md:text-base text-gray-400 text-center md:text-left">
+        <div className="border-t border-[#222E29] mt-12 pt-7">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-[#8F9C95]">
+            <p className="text-center sm:text-left">
               &copy; {new Date().getFullYear()} HK Aviary BD. All rights reserved.
             </p>
-            <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-sm md:text-base text-gray-400">
-              <Link to="/privacy-policy" className="hover:text-white transition">Privacy Policy</Link>
-              <Link to="/terms-of-service" className="hover:text-white transition">Terms of Service</Link>
-              <Link to="/cookie-policy" className="hover:text-white transition">Cookie Policy</Link>
+            <div className="flex flex-wrap justify-center gap-5">
+              <Link to="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+              <Link to="/terms-of-service" className="hover:text-white transition-colors">
+                Terms of Service
+              </Link>
+              <Link to="/cookie-policy" className="hover:text-white transition-colors">
+                Cookie Policy
+              </Link>
             </div>
           </div>
         </div>
@@ -129,4 +181,3 @@ function Footer() {
 }
 
 export default Footer
-

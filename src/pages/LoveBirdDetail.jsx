@@ -1,60 +1,35 @@
 import { Helmet } from 'react-helmet-async'
 import { useParams, Link } from 'react-router'
 import { useState, useEffect } from 'react'
-import SkeletonLoader from '../components/SkeletonLoader.jsx'
+import { FaCheck } from 'react-icons/fa'
 
 function LoveBirdDetail() {
   const { id } = useParams()
   const [activeView, setActiveView] = useState('full')
-  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    setLoading(true)
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 1000)
-    return () => clearTimeout(timer)
+    setActiveView('full')
   }, [id])
-  
+
   const loveBirdData = {
     1: {
       name: 'Lovebird - 2025 Champion',
       mainImage: 'https://i.ibb.co.com/mVYj3Jyy/513972978-719384907346802-5886751649123918036-n.jpg',
-      angles: [
-        {
-          image: 'https://i.ibb.co.com/rVc1CPT/481908573-637099218908705-4380355355270839962-n.jpg',
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/nM5bDmMp/541736819-771776712107621-4979564611869472147-n.jpg',
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/ccymqrw2/523376996-738266118792014-5345568049304194449-n.jpg',
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Lovebird - 2025 Champion',
         'Scientific Name': 'Agapornis',
-        'Achievement': 'National Loverbird Championship 2025 Winner',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'White Blue, Red Yellow, Green, Peach, and more',
-        'Temperament': 'Affectionate, Social, Active, Playful',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Wooded areas and savannas in Africa',
+        Achievement: 'National Lovebird Championship 2025 Winner',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'White Blue, Red Yellow, Green, Peach, and more',
+        Temperament: 'Affectionate, Social, Active, Playful',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Wooded areas and savannas in Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
-        'Incubation Period': '21-23 days'
+        'Incubation Period': '21-23 days',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -63,47 +38,27 @@ function LoveBirdDetail() {
         'Provide toys for mental stimulation',
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
-        'Regular health check-ups with avian veterinarian'
-      ]
+        'Regular health check-ups with avian veterinarian',
+      ],
     },
     2: {
       name: 'Upcoming Champion - Title Holder',
       mainImage: new URL('../assets/LoveBirds/41.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: 'https://i.ibb.co.com/nM5bDmMp/541736819-771776712107621-4979564611869472147-n.jpg',
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/rVc1CPT/481908573-637099218908705-4380355355270839962-n.jpg',
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/ccymqrw2/523376996-738266118792014-5345568049304194449-n.jpg',
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Upcoming Champion',
         'Scientific Name': 'Agapornis roseicollis',
-        'Status': 'Title Holder - Ready for Championship',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'White & Blue',
-        'Temperament': 'Gentle, Calm, Affectionate, Social',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Status: 'Title Holder - Ready for Championship',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'White & Blue',
+        Temperament: 'Gentle, Calm, Affectionate, Social',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
-        'Incubation Period': '21-23 days'
+        'Incubation Period': '21-23 days',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -112,46 +67,26 @@ function LoveBirdDetail() {
         'Provide toys for mental stimulation',
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
-        'Regular health check-ups with avian veterinarian'
-      ]
+        'Regular health check-ups with avian veterinarian',
+      ],
     },
     3: {
       name: 'Red Yellow Lovebird',
       mainImage: 'https://i.ibb.co.com/ccymqrw2/523376996-738266118792014-5345568049304194449-n.jpg',
-      angles: [
-        {
-          image: 'https://i.ibb.co.com/rVc1CPT/481908573-637099218908705-4380355355270839962-n.jpg',
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/nM5bDmMp/541736819-771776712107621-4979564611869472147-n.jpg',
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: 'https://i.ibb.co.com/zHZTCH50/484897377-642552788363348-5330246655922834583-n.jpg',
-          description: 'Full Body View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Red Yellow Lovebird',
         'Scientific Name': 'Agapornis fischeri',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Red & Yellow',
-        'Temperament': 'Active, Playful, Energetic, Social',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Red & Yellow',
+        Temperament: 'Active, Playful, Energetic, Social',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
-        'Incubation Period': '21-23 days'
+        'Incubation Period': '21-23 days',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -160,48 +95,28 @@ function LoveBirdDetail() {
         'Provide toys for mental stimulation',
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
-        'Regular health check-ups with avian veterinarian'
-      ]
+        'Regular health check-ups with avian veterinarian',
+      ],
     },
     4: {
       name: 'Opaline Fischer Violet Pied - Exotic Pair',
       mainImage: new URL('../assets/LoveBirds/45.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: new URL('../assets/LoveBirds/45.jpg', import.meta.url).href,
-          description: 'Close-up View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/45.jpg', import.meta.url).href,
-          description: 'Group View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/45.jpg', import.meta.url).href,
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Opaline Fischer Violet Pied',
         'Scientific Name': 'Agapornis fischeri',
-        'Status': 'Exotic Pair - Stunning Combination',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Green Opaline & Violet Pied Mix',
-        'Temperament': 'Affectionate, Social, Playful, Bonded',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Status: 'Exotic Pair - Stunning Combination',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Green Opaline & Violet Pied Mix',
+        Temperament: 'Affectionate, Social, Playful, Bonded',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
         'Incubation Period': '21-23 days',
-        'Special Feature': 'Perfect paired combination'
+        'Special Feature': 'Perfect paired combination',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -211,49 +126,29 @@ function LoveBirdDetail() {
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
         'Regular health check-ups with avian veterinarian',
-        'Monitor pair bonding and compatibility'
-      ]
+        'Monitor pair bonding and compatibility',
+      ],
     },
     5: {
-      name: 'Quality perblue opaline baby ( Mango Head)',
+      name: 'Quality perblue opaline baby (Mango Head)',
       mainImage: new URL('../assets/LoveBirds/51.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: new URL('../assets/LoveBirds/51.jpg', import.meta.url).href,
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/51.jpg', import.meta.url).href,
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/51.jpg', import.meta.url).href,
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
-        'Common Name': 'Quality perblue opaline baby ( Mango Head)',
+        'Common Name': 'Quality perblue opaline baby (Mango Head)',
         'Scientific Name': 'Agapornis',
-        'Achievement': 'Best in Show - 2025 Champion',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Perblue Opaline with Mango Head',
-        'Temperament': 'Affectionate, Social, Active, Playful',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Achievement: 'Best in Show - 2025 Champion',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Perblue Opaline with Mango Head',
+        Temperament: 'Affectionate, Social, Active, Playful',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
         'Incubation Period': '21-23 days',
-        'Mutation': 'Perblue Opaline',
-        'Special Feature': 'Mango Head coloring'
+        Mutation: 'Perblue Opaline',
+        'Special Feature': 'Mango Head coloring',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -263,47 +158,28 @@ function LoveBirdDetail() {
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
         'Regular health check-ups with avian veterinarian',
-        'Special attention to color-enhancing nutrition for perblue mutation'
-      ]    },
+        'Special attention to color-enhancing nutrition for perblue mutation',
+      ],
+    },
     'lutino-fischer': {
       name: 'Perblue Fisher - Lutino Mutation',
       mainImage: new URL('../assets/LoveBirds/birds3.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: new URL('../assets/LoveBirds/birds3.jpg', import.meta.url).href,
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/birds3.jpg', import.meta.url).href,
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/birds3.jpg', import.meta.url).href,
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Perblue Fisher - Lutino',
         'Scientific Name': 'Agapornis fischeri',
-        'Mutation': 'Lutino (Yellow Mutation)',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Bright Yellow Body with Red Mask',
-        'Temperament': 'Affectionate, Social, Active, Playful',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Mutation: 'Lutino (Yellow Mutation)',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Bright Yellow Body with Red Mask',
+        Temperament: 'Affectionate, Social, Active, Playful',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
         'Incubation Period': '21-23 days',
-        'Eye Ring': 'Bold white eye-ring'
+        'Eye Ring': 'Bold white eye-ring',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -313,48 +189,28 @@ function LoveBirdDetail() {
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
         'Regular health check-ups with avian veterinarian',
-        'Color-enhancing nutrition for vibrant plumage'
-      ]
+        'Color-enhancing nutrition for vibrant plumage',
+      ],
     },
     'standard-green': {
       name: 'Green Opaline - Wild Type',
       mainImage: new URL('../assets/LoveBirds/Birds35.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: new URL('../assets/LoveBirds/Birds35.jpg', import.meta.url).href,
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/Birds35.jpg', import.meta.url).href,
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/Birds35.jpg', import.meta.url).href,
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Green Opaline Fischer',
         'Scientific Name': 'Agapornis fischeri',
-        'Type': 'Wild-Type Green',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Vibrant Green with Orange-Red Mask',
-        'Temperament': 'Active, Social, Energetic, Curious',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Type: 'Wild-Type Green',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Vibrant Green with Orange-Red Mask',
+        Temperament: 'Active, Social, Energetic, Curious',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
         'Incubation Period': '21-23 days',
-        'Eye Ring': 'Classic bold white eye-ring'
+        'Eye Ring': 'Classic bold white eye-ring',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -364,49 +220,29 @@ function LoveBirdDetail() {
         'Allow daily flight time outside cage',
         'Maintain clean environment and fresh water',
         'Regular health check-ups with avian veterinarian',
-        'Keep in compatible pairs for best behavior'
-      ]
+        'Keep in compatible pairs for best behavior',
+      ],
     },
     'parblue-fischer': {
       name: 'Parblue Fischer - Blue Series Mutation',
       mainImage: new URL('../assets/LoveBirds/44.jpg', import.meta.url).href,
-      angles: [
-        {
-          image: new URL('../assets/LoveBirds/44.jpg', import.meta.url).href,
-          description: 'Head View',
-          zoomFocus: 'head',
-          position: { x: '50%', y: '20%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/44.jpg', import.meta.url).href,
-          description: 'Wing View',
-          zoomFocus: 'wing',
-          position: { x: '30%', y: '40%' }
-        },
-        {
-          image: new URL('../assets/LoveBirds/44.jpg', import.meta.url).href,
-          description: 'Side View',
-          zoomFocus: 'beak-leg',
-          position: { x: '50%', y: '70%' }
-        }
-      ],
       specifications: {
         'Common Name': 'Parblue Fischer',
         'Scientific Name': 'Agapornis fischeri',
-        'Mutation': 'Parblue (Partial Blue)',
-        'Lifespan': '10-15 years',
-        'Size': '13-17 cm (5-7 inches)',
-        'Weight': '40-60 grams',
-        'Colors': 'Turquoise/Cobalt Blue with Yellow-Peach Mask',
-        'Temperament': 'Affectionate, Social, Active, Playful',
-        'Diet': 'Seeds, fruits, vegetables, pellets',
-        'Habitat': 'Domesticated, originally from Africa',
+        Mutation: 'Parblue (Partial Blue)',
+        Lifespan: '10-15 years',
+        Size: '13-17 cm (5-7 inches)',
+        Weight: '40-60 grams',
+        Colors: 'Turquoise/Cobalt Blue with Yellow-Peach Mask',
+        Temperament: 'Affectionate, Social, Active, Playful',
+        Diet: 'Seeds, fruits, vegetables, pellets',
+        Habitat: 'Domesticated, originally from Africa',
         'Cage Size': 'Minimum 24" x 18" x 18"',
         'Breeding Season': 'Year-round in captivity',
         'Eggs per Clutch': '4-6 eggs',
         'Incubation Period': '21-23 days',
         'Eye Ring': 'Prominent bold white eye-ring',
-        'Badge': 'Exotic Pastel Mutation'
+        Badge: 'Exotic Pastel Mutation',
       },
       care: [
         'Provide daily social interaction and playtime',
@@ -417,203 +253,164 @@ function LoveBirdDetail() {
         'Maintain clean environment and fresh water',
         'Regular health check-ups with avian veterinarian',
         'Support blue-series coloration with proper nutrition',
-        'Keep in pairs for optimal social behavior'
-      ]
-    }
+        'Keep in pairs for optimal social behavior',
+      ],
+    },
   }
 
   const bird = loveBirdData[id] || loveBirdData[1]
+
+  const viewOptions = [
+    { key: 'full', label: 'Full View', pos: null },
+    { key: 'face-head', label: 'Face & Head View', pos: '50% 20%' },
+    { key: 'wings-leg', label: 'Wings & Leg View', pos: '40% 60%' },
+    { key: 'beak-leg', label: 'Beak & Leg View', pos: '50% 75%' },
+  ]
+
+  const activeOption = viewOptions.find((v) => v.key === activeView) || viewOptions[0]
 
   return (
     <>
       <Helmet>
         <title>{bird.name} Details - HK Aviary BD | Complete Specifications</title>
-        <meta name="description" content={`Complete details, specifications, and care guide for ${bird.name}. View multiple angles and learn everything about these beautiful birds.`} />
+        <meta
+          name="description"
+          content={`Complete details, specifications, and care guide for ${bird.name}. View multiple angles and learn everything about these beautiful birds.`}
+        />
       </Helmet>
-      <div className="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen py-12">
+
+      <div className="bg-[#FAF9F6] min-h-screen py-10 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link 
+          <Link
             to="/lovebirds"
-            className="inline-flex items-center text-blue-600 hover:text-orange-500 mb-8 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#1E4D3B] hover:text-[#C86D51] mb-8 transition-colors"
           >
-            <span className="mr-2">←</span>
-            Back to Lovebirds
+            <span>←</span>
+            <span>Back to Lovebirds</span>
           </Link>
 
-          {loading ? (
-            <div>
-              <div className="text-center mb-12">
-                <SkeletonLoader type="header" count={1} />
-              </div>
-              <div className="bg-white rounded shadow-xl p-6 mb-8">
-                <SkeletonLoader type="gallery" count={1} className="mb-6" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <SkeletonLoader type="text" count={2} />
-                </div>
-              </div>
-            </div>
-          ) : (
-            <>
-          <div className="text-center mb-12">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-black mb-4">
-              {bird.name} Details
+          <div className="text-center max-w-3xl mx-auto mb-10 md:mb-12">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C86D51] font-semibold mb-3">
+              Specimen Dossier
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141C19] tracking-tight">
+              {bird.name}
             </h1>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto"></div>
           </div>
 
-          <div className="bg-white rounded shadow-xl p-6 mb-8 overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded overflow-hidden relative group">
+          <div className="bg-white border border-[#E8E3DA] rounded-3xl p-4 sm:p-6 lg:p-8 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+              <div className="lg:col-span-7 relative rounded-2xl overflow-hidden bg-[#F3EFE8] border border-[#E8E3DA]">
                 {activeView === 'full' ? (
-                  <img 
-                    src={bird.mainImage} 
+                  <img
+                    src={bird.mainImage}
                     alt={bird.name}
-                    className="w-full h-full min-h-[600px] object-cover rounded-lg shadow-lg"
+                    className="w-full h-[380px] sm:h-[480px] lg:h-[580px] object-cover"
                   />
-                ) : activeView === 'face-head' ? (
-                  <div 
-                    className="w-full min-h-[600px] rounded-lg overflow-hidden relative"
-                    style={{
-                      backgroundImage: `url(${bird.mainImage})`,
-                      backgroundSize: '300%',
-                      backgroundPosition: '50% 20%',
-                      backgroundRepeat: 'no-repeat',
-                    }}
-                  >
-                  </div>
-                ) : activeView === 'beak-leg' ? (
-                  <div 
-                    className="w-full min-h-[600px] rounded-lg overflow-hidden relative"
-                    style={{
-                      backgroundImage: `url(${bird.mainImage})`,
-                      backgroundSize: '300%',
-                      backgroundPosition: '50% 75%',
-                      backgroundRepeat: 'no-repeat',
-                    }}
-                  >
-                  </div>
                 ) : (
-                  <div 
-                    className="w-full min-h-[600px] rounded-lg overflow-hidden relative"
+                  <div
+                    className="w-full h-[380px] sm:h-[480px] lg:h-[580px]"
                     style={{
                       backgroundImage: `url(${bird.mainImage})`,
                       backgroundSize: '300%',
-                      backgroundPosition: '40% 60%',
+                      backgroundPosition: activeOption.pos || '50% 20%',
                       backgroundRepeat: 'no-repeat',
                     }}
-                  >
-                  </div>
+                  />
                 )}
-                <div className="absolute top-4 left-4 bg-blue-600/90 text-white px-4 py-2 rounded-lg backdrop-blur-sm">
-                  <p className="text-sm sm:text-base font-semibold">
-                    {activeView === 'full' && 'Full View'}
-                    {activeView === 'face-head' && 'Face & Head View'}
-                    {activeView === 'wings-leg' && 'Wings & Leg View'}
-                    {activeView === 'beak-leg' && 'Beak & Leg View'}
-                  </p>
+                <div className="absolute top-4 left-4 bg-[#141C19]/85 text-[#FAF9F6] backdrop-blur-sm border border-white/15 px-3.5 py-1.5 rounded-full">
+                  <span className="font-mono text-xs font-medium">{activeOption.label}</span>
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-black mb-4">
-                  Zoomed Views
-                </h2>
-                
-                <div 
-                  onClick={() => setActiveView('face-head')}
-                  className={`rounded overflow-hidden relative group cursor-pointer border-2 transition-all duration-300 shadow-lg hover:shadow-xl ${activeView === 'face-head' ? 'border-blue-500 ring-2 ring-blue-300' : 'border-gray-200 hover:border-blue-500'}`}
-                >
-                  <div 
-                    className="w-full h-64 rounded-lg overflow-hidden relative"
-                    style={{
-                      backgroundImage: `url(${bird.mainImage})`,
-                      backgroundSize: '300%',
-                      backgroundPosition: '50% 20%',
-                      backgroundRepeat: 'no-repeat',
-                    }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-white text-center font-semibold text-sm sm:text-base md:text-lg">Face & Head View</p>
-                    </div>
-                  </div>
+              <div className="lg:col-span-5 flex flex-col justify-between gap-4">
+                <div className="flex items-center justify-between">
+                  <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#141C19]">
+                    Zoomed Views
+                  </h2>
+                  {activeView !== 'full' && (
+                    <button
+                      onClick={() => setActiveView('full')}
+                      className="font-mono text-xs text-[#C86D51] hover:underline cursor-pointer"
+                    >
+                      Reset Full View
+                    </button>
+                  )}
                 </div>
 
-                <div 
-                  onClick={() => setActiveView('wings-leg')}
-                  className={`rounded overflow-hidden relative group cursor-pointer border-2 transition-all duration-300 shadow-lg hover:shadow-xl ${activeView === 'wings-leg' ? 'border-blue-500 ring-2 ring-blue-300' : 'border-gray-200 hover:border-blue-500'}`}
-                >
-                  <div 
-                    className="w-full h-64 rounded-lg overflow-hidden relative"
-                    style={{
-                      backgroundImage: `url(${bird.mainImage})`,
-                      backgroundSize: '300%',
-                      backgroundPosition: '40% 60%',
-                      backgroundRepeat: 'no-repeat',
-                    }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-white text-center font-semibold text-sm sm:text-base md:text-lg">Wings & Leg View</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div 
-                  onClick={() => setActiveView('beak-leg')}
-                  className={`rounded overflow-hidden relative group cursor-pointer border-2 transition-all duration-300 shadow-lg hover:shadow-xl ${activeView === 'beak-leg' ? 'border-blue-500 ring-2 ring-blue-300' : 'border-gray-200 hover:border-blue-500'}`}
-                >
-                  <div 
-                    className="w-full h-64 rounded-lg overflow-hidden relative"
-                    style={{
-                      backgroundImage: `url(${bird.mainImage})`,
-                      backgroundSize: '300%',
-                      backgroundPosition: '50% 75%',
-                      backgroundRepeat: 'no-repeat',
-                    }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                    <div className="absolute bottom-0 left-0 right-0 p-4">
-                      <p className="text-white text-center font-semibold text-sm sm:text-base md:text-lg">Beak & Leg View</p>
-                    </div>
-                  </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                  {viewOptions.slice(1).map((view) => {
+                    const isSelected = activeView === view.key
+                    return (
+                      <button
+                        key={view.key}
+                        type="button"
+                        onClick={() => setActiveView(view.key)}
+                        className={`text-left rounded-2xl overflow-hidden relative cursor-pointer border transition-all duration-200 ${
+                          isSelected
+                            ? 'border-[#C86D51] ring-2 ring-[#C86D51]/25'
+                            : 'border-[#E8E3DA] hover:border-[#C86D51]/60'
+                        }`}
+                      >
+                        <div
+                          className="w-full h-36 sm:h-40 relative"
+                          style={{
+                            backgroundImage: `url(${bird.mainImage})`,
+                            backgroundSize: '300%',
+                            backgroundPosition: view.pos,
+                            backgroundRepeat: 'no-repeat',
+                          }}
+                        >
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#141C19]/75 via-[#141C19]/15 to-transparent" />
+                          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                            <span className="font-heading text-sm sm:text-base font-semibold text-white">
+                              {view.label}
+                            </span>
+                            {isSelected && (
+                              <span className="font-mono text-[10px] uppercase tracking-wider bg-[#C86D51] text-white px-2 py-0.5 rounded-full">
+                                Active
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </button>
+                    )
+                  })}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
-            <div className="bg-white rounded shadow-xl p-8">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 mb-8">
+            <div className="bg-white border border-[#E8E3DA] rounded-3xl p-6 sm:p-8">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#141C19] mb-6">
                 Specifications
               </h2>
-              <div className="space-y-4">
+              <div className="divide-y divide-[#E8E3DA]">
                 {Object.entries(bird.specifications).map(([key, value]) => (
-                  <div key={key} className="border-b border-gray-200 pb-4 last:border-0">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-                      <span className="text-sm sm:text-base md:text-lg font-semibold text-gray-800 mb-1 sm:mb-0">
-                        {key}:
-                      </span>
-                      <span className="text-sm sm:text-base md:text-lg text-gray-600 text-right">
-                        {value}
-                      </span>
-                    </div>
+                  <div key={key} className="py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#4A5550]">
+                      {key}
+                    </span>
+                    <span className="text-sm sm:text-base font-medium text-[#141C19] sm:text-right">
+                      {value}
+                    </span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-white rounded shadow-xl p-8">
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6">
+            <div className="bg-white border border-[#E8E3DA] rounded-3xl p-6 sm:p-8">
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#141C19] mb-6">
                 Care Guide
               </h2>
               <ul className="space-y-4">
                 {bird.care.map((item, index) => (
-                  <li key={index} className="flex items-start">
-                    <span className="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center mr-3 flex-shrink-0 text-sm font-bold mt-0.5">
-                      ✓
+                  <li key={index} className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-[#1E4D3B]/10 text-[#1E4D3B] flex items-center justify-center shrink-0 mt-0.5">
+                      <FaCheck className="w-3 h-3" />
                     </span>
-                    <span className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
+                    <span className="text-sm sm:text-base text-[#4A5550] leading-relaxed">
                       {item}
                     </span>
                   </li>
@@ -622,31 +419,29 @@ function LoveBirdDetail() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-blue-50 to-orange-50 rounded shadow-xl p-8">
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-black mb-6 text-center">
+          <div className="bg-[#F3EFE8] border border-[#E8E3DA] rounded-3xl p-6 sm:p-10">
+            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#141C19] mb-6 text-center">
               Additional Information
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">About Lovebirds</h3>
-                <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
-                  Lovebirds are small, social parrots native to Africa. They are known for their affectionate behavior 
-                  and strong pair bonds. These intelligent birds require social interaction and mental stimulation to thrive. 
-                  They come in various beautiful color mutations including white-blue, red-yellow, green, and peach-faced varieties.
+                <h3 className="font-heading text-xl font-bold text-[#141C19] mb-2.5">
+                  About Lovebirds
+                </h3>
+                <p className="text-sm sm:text-base text-[#4A5550] leading-relaxed">
+                  Lovebirds are small, social parrots native to Africa. They are known for their affectionate behavior and strong pair bonds. These intelligent birds require social interaction and mental stimulation to thrive, and come in varied color mutations including white-blue, red-yellow, green, and peach-faced varieties.
                 </p>
               </div>
               <div>
-                <h3 className="text-xl sm:text-2xl font-bold text-black mb-3">Why Choose Lovebirds?</h3>
-                <p className="text-sm sm:text-base md:text-lg text-gray-600 leading-relaxed">
-                  Lovebirds make excellent companions due to their playful nature and ability to bond closely with their owners. 
-                  They are relatively easy to care for and don't require as much space as larger parrots. Their vibrant colors 
-                  and active personalities make them a joy to watch and interact with daily.
+                <h3 className="font-heading text-xl font-bold text-[#141C19] mb-2.5">
+                  Why Choose Lovebirds?
+                </h3>
+                <p className="text-sm sm:text-base text-[#4A5550] leading-relaxed">
+                  Lovebirds make excellent companions due to their playful nature and ability to bond closely with their owners. They are relatively easy to care for and require less space than larger parrots, making their vibrant plumage and active personalities a joy to experience daily.
                 </p>
               </div>
             </div>
           </div>
-            </>
-          )}
         </div>
       </div>
     </>
@@ -654,4 +449,3 @@ function LoveBirdDetail() {
 }
 
 export default LoveBirdDetail
-

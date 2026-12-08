@@ -1,18 +1,8 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router'
-import { useState, useEffect } from 'react'
-import SkeletonLoader from '../components/SkeletonLoader.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 function LoveBirds() {
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 1200)
-    return () => clearTimeout(timer)
-  }, [])
-
   const loveBirds = [
     {
       id: 1,
@@ -20,7 +10,7 @@ function LoveBirds() {
       mainImage: 'https://i.ibb.co.com/rVc1CPT/481908573-637099218908705-4380355355270839962-n.jpg',
       detailPage: '/lovebird/1',
       color: 'Various Colors',
-      description: 'Beautiful and affectionate lovebirds perfect for companionship'
+      description: 'Beautiful and affectionate lovebirds perfect for companionship',
     },
     {
       id: 2,
@@ -28,7 +18,7 @@ function LoveBirds() {
       mainImage: 'https://i.ibb.co.com/nM5bDmMp/541736819-771776712107621-4979564611869472147-n.jpg',
       detailPage: '/lovebird/2',
       color: 'White & Blue',
-      description: 'Stunning white and blue color variation of lovebirds'
+      description: 'Stunning white and blue color variation of lovebirds',
     },
     {
       id: 3,
@@ -36,7 +26,7 @@ function LoveBirds() {
       mainImage: 'https://i.ibb.co.com/ccymqrw2/523376996-738266118792014-5345568049304194449-n.jpg',
       detailPage: '/lovebird/3',
       color: 'Red & Yellow',
-      description: 'Vibrant red and yellow colored lovebirds with beautiful plumage'
+      description: 'Vibrant red and yellow colored lovebirds with beautiful plumage',
     },
     {
       id: 4,
@@ -44,68 +34,71 @@ function LoveBirds() {
       mainImage: 'https://i.ibb.co.com/zHZTCH50/484897377-642552788363348-5330246655922834583-n.jpg',
       detailPage: '/lovebird/4',
       color: 'Mixed Colors',
-      description: 'Adorable baby lovebirds ready for new homes'
-    }
+      description: 'Adorable baby lovebirds ready for new homes',
+    },
   ]
 
   return (
     <>
       <Helmet>
         <title>Lovebirds - HK Aviary BD | Beautiful Companion Birds</title>
-        <meta name="description" content="Explore our collection of beautiful lovebirds. Find detailed information, images, and specifications for different lovebird varieties." />
+        <meta
+          name="description"
+          content="Explore our collection of beautiful lovebirds. Find detailed information, images, and specifications for different lovebird varieties."
+        />
         <meta name="keywords" content="lovebirds, pet birds, companion birds, bird species, bird details" />
       </Helmet>
-      <div className="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen py-12 md:py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10 md:mb-12 lg:mb-16">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-black mb-4 md:mb-6">
-              Lovebirds
-            </h1>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto mb-4 md:mb-6"></div>
-            <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto px-4">
-              Discover our beautiful collection of lovebirds with detailed specifications and multiple angle views
-            </p>
-          </div>
 
-          {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-              <SkeletonLoader type="card" count={4} />
+      <div className="bg-[#FAF9F6] min-h-screen py-14 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+              <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C86D51] font-semibold mb-3">
+                Agapornis Collection
+              </p>
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141C19] tracking-tight mb-4">
+                Lovebirds
+              </h1>
+              <p className="text-base sm:text-lg text-[#4A5550] leading-relaxed">
+                Discover our collection of lovebirds with detailed specifications, plumage traits, and multiple angle views.
+              </p>
             </div>
-          ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {loveBirds.map((bird) => (
-              <Link 
-                key={bird.id}
-                to={bird.detailPage}
-                className="group bg-white rounded shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden"
-              >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={bird.mainImage} 
-                    alt={bird.name}
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                </div>
-                <div className="p-5 md:p-6">
-                  <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-black mb-2 md:mb-3">
-                    {bird.name}
-                  </h3>
-                  <p className="text-xs md:text-sm text-blue-600 font-semibold mb-2 md:mb-3">
-                    {bird.color}
-                  </p>
-                  <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-6 line-clamp-2">
-                    {bird.description}
-                  </p>
-                  <div className="flex items-center text-sm md:text-base text-blue-600 font-semibold">
-                    View Details
-                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+          </Reveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            {loveBirds.map((bird, idx) => (
+              <Reveal key={bird.id} delay={idx * 60}>
+                <Link
+                  to={bird.detailPage}
+                  className="group bg-white rounded-2xl border border-[#E8E3DA] hover:border-[#C86D51]/70 transition-colors duration-300 overflow-hidden flex flex-col h-full"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F3EFE8]">
+                    <img
+                      src={bird.mainImage}
+                      alt={bird.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    />
                   </div>
-                </div>
-              </Link>
+                  <div className="p-6 flex flex-col flex-grow">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] font-semibold px-2.5 py-1 rounded-full bg-[#1E4D3B]/10 text-[#1E4D3B] self-start mb-3">
+                      {bird.color}
+                    </span>
+                    <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#141C19] mb-2 group-hover:text-[#C86D51] transition-colors">
+                      {bird.name}
+                    </h2>
+                    <p className="text-sm sm:text-base text-[#4A5550] leading-relaxed mb-5 line-clamp-2 flex-grow">
+                      {bird.description}
+                    </p>
+                    <div className="pt-4 border-t border-[#E8E3DA] flex items-center justify-between text-sm font-semibold text-[#141C19] group-hover:text-[#C86D51] transition-colors">
+                      <span>View Details</span>
+                      <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
-          )}
         </div>
       </div>
     </>
@@ -113,4 +106,3 @@ function LoveBirds() {
 }
 
 export default LoveBirds
-

@@ -12,22 +12,22 @@ function RootLayouts() {
   }, [location.pathname])
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-[#FAF9F6] text-[#141C19] flex flex-col">
       <Navbar />
-      <div className="flex-grow">
+      <main className="flex-grow">
         <Outlet />
-      </div>
+      </main>
       <Footer />
-      
-      <div className="fixed top-[43%] right-4 z-50 md:hidden animate-pulse-ring">
+
+      <div className="fixed bottom-5 right-4 z-40 md:hidden animate-pulse-ring rounded-full">
         <a
           href="https://wa.me/8801737149420"
           target="_blank"
           rel="noopener noreferrer"
-          className="w-14 h-14 bg-green-500 text-white rounded-full flex items-center justify-center shadow-2xl hover:bg-green-600 transition-all duration-300 transform hover:scale-110  "
-          aria-label="WhatsApp"
+          className="w-13 h-13 bg-[#1E4D3B] text-white rounded-full flex items-center justify-center border border-white/20 shadow-lg hover:bg-[#163B2D] transition-colors duration-200"
+          aria-label="Contact on WhatsApp"
         >
-          <FaWhatsapp className="w-7 h-7" />
+          <FaWhatsapp className="w-6 h-6" />
         </a>
       </div>
     </div>
@@ -35,4 +35,3 @@ function RootLayouts() {
 }
 
 export default RootLayouts
-

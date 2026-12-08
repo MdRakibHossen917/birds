@@ -1,222 +1,161 @@
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router'
-import { useState, useEffect } from 'react'
-import SkeletonLoader from '../components/SkeletonLoader.jsx'
+import { useState, useMemo } from 'react'
+import { FaBookOpen } from 'react-icons/fa'
+import { blogPosts, BLOG_CATEGORIES } from '../data/blogPosts.js'
+import BlogArticleModal from '../components/BlogArticleModal.jsx'
+import Reveal from '../components/Reveal.jsx'
 
 function Blogs() {
-  const [loading, setLoading] = useState(true)
+  const [selectedCategory, setSelectedCategory] = useState('All')
+  const [activeArticle, setActiveArticle] = useState(null)
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false)
-    }, 1500)
-    return () => clearTimeout(timer)
-  }, [])
-
-  const blogPosts = [
-    {
-      id: 1,
-      title: 'Quality green Fisher',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      excerpt: 'Discover the exceptional quality and beauty of the green Fisher lovebird, a premium breed known for its vibrant coloration and outstanding genetic traits.',
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/ycgrQf3s/600338437-852980050653953-3439632037202857044-n-1.jpg',
-      nfs: true,
-      fullContent: `The Quality Green Fisher lovebird is one of the most sought-after color mutations in the lovebird breeding community. This exceptional bird showcases a brilliant green coloration that is both vibrant and consistent throughout its plumage.
-
-## Characteristics
-
-The Green Fisher mutation is characterized by its stunning emerald-green body coloration, which is more intense and saturated than standard green lovebirds. The bird features a beautiful contrast between its green body and the characteristic Fischer's lovebird facial pattern, creating a visually striking appearance.
-
-## Genetic Traits
-
-This particular mutation requires specific genetic combinations to achieve the quality green coloration. Breeders must carefully select parent birds with the correct genetic makeup to produce this exceptional color variety. The quality of the green pigmentation can vary, and the bird shown here represents the premium quality standard.
-
-## Care and Maintenance
-
-Quality Green Fisher lovebirds require the same care as other lovebird species, but special attention should be paid to maintaining their vibrant coloration through proper nutrition. A diet rich in beta-carotene and other color-enhancing nutrients helps maintain the intensity of the green pigmentation.
-
-## Breeding Considerations
-
-Breeding Quality Green Fisher lovebirds requires expertise in color genetics. Successful breeders understand the inheritance patterns and can predict the outcomes of specific pairings. This particular bird represents the pinnacle of quality in the Green Fisher mutation.
-
-## Availability
-
-This bird is currently marked as NFS (Not For Sale) and is part of our breeding program. It represents the high standards we maintain at HK Aviary BD for producing exceptional quality lovebirds.`
-    },
-    {
-      id: 2,
-      title: 'Split split and split',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      excerpt: 'Explore the fascinating world of split pattern lovebirds, where multiple genetic mutations combine to create unique and stunning visual patterns.',
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/3yDyg6Hy/596822923-848867471065211-2203380465008517511-n.jpg',
-      nfs: true,
-      fullContent: `The "Split split and split" refers to a lovebird that carries multiple recessive mutations in a split (heterozygous) state. This genetic combination is highly valued by breeders because it allows for the production of various color mutations in future generations.
-
-## Understanding Split Genetics
-
-A "split" bird carries a recessive gene mutation without visually expressing it. When a bird is described as "split split and split," it means it carries three different recessive mutations simultaneously. These mutations can be passed on to offspring, potentially creating new and exciting color combinations.
-
-## Common Split Combinations
-
-This particular bird may carry splits for mutations such as:
-- Blue mutation
-- Lutino mutation
-- Opaline mutation
-- Or other popular color mutations
-
-The specific combinations depend on the genetic testing and breeding history of the parent birds.
-
-## Breeding Potential
-
-Birds with multiple splits are extremely valuable in breeding programs because they can produce various color mutations when paired with appropriate mates. Breeders carefully track these genetic combinations to predict breeding outcomes and create desired color varieties.
-
-## Visual Appearance
-
-While the bird may appear normal in color, the genetic potential hidden within makes it a breeding gem. Experienced breeders can identify split birds through genetic testing or careful observation of breeding results.
-
-## Importance in Breeding Programs
-
-At HK Aviary BD, we maintain detailed genetic records of all our breeding birds. Split birds are essential for expanding our color mutation program and producing the diverse range of lovebird varieties that enthusiasts seek.
-
-## Care Requirements
-
-Split birds require the same excellent care as any other lovebird. Proper nutrition, housing, and veterinary care ensure they remain healthy and productive members of our breeding program.`
-    },
-    {
-      id: 3,
-      title: 'Blue euwing Opaline',
-      date: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
-      excerpt: 'Marvel at the stunning Blue Euwing Opaline lovebird, a rare combination that showcases the beauty of genetic mutations in avian breeding.',
-      category: 'Lovebirds',
-      image: 'https://i.ibb.co.com/VpLv0DsF/558169051-793255899959702-6165382997387845026-n.jpg',
-      nfs: true,
-      fullContent: `The Blue Euwing Opaline lovebird represents one of the most beautiful and complex color mutations in the lovebird world. This bird combines three distinct mutations: Blue, Euwing (European Clearwing), and Opaline, creating a truly exceptional appearance.
-
-## Mutation Breakdown
-
-**Blue Mutation**: Removes the yellow pigment (psittacin), resulting in a blue base color.
-
-**Euwing (European Clearwing)**: Creates a lighter, more diluted body color while maintaining deeper colors on the flight feathers and tail.
-
-**Opaline**: Alters the feather pattern, creating a V-shaped pattern on the back and changing the head coloration.
-
-## Visual Characteristics
-
-This combination produces a lovebird with:
-- A light blue to powder blue body color
-- Deeper blue flight feathers and tail (characteristic of Euwing)
-- Modified feather patterns typical of Opaline mutation
-- A unique and elegant overall appearance
-
-## Genetic Complexity
-
-Producing a Blue Euwing Opaline requires careful genetic planning. All three mutations must be present and properly combined:
-- The bird must be homozygous or heterozygous for blue
-- Must carry the Euwing mutation
-- Must carry the Opaline mutation
-
-This genetic combination is relatively rare and requires experienced breeders to achieve consistently.
-
-## Breeding Challenges
-
-Breeding Blue Euwing Opaline lovebirds presents several challenges:
-- All three mutations must be present in the breeding pair
-- Understanding inheritance patterns is crucial
-- Some combinations may produce unexpected results
-- Requires multiple generations of careful breeding
-
-## Rarity and Value
-
-Due to the genetic complexity and visual appeal, Blue Euwing Opaline lovebirds are highly valued among collectors and breeders. They represent the pinnacle of color mutation breeding in lovebirds.
-
-## Care and Health
-
-Like all lovebirds, these birds require:
-- Proper nutrition with color-enhancing supplements
-- Adequate space for exercise
-- Mental stimulation through toys and interaction
-- Regular health check-ups
-- Clean living environment
-
-## Our Breeding Program
-
-At HK Aviary BD, we specialize in producing high-quality color mutations like the Blue Euwing Opaline. This bird represents our commitment to excellence in lovebird breeding and genetic diversity.`
+  const filteredPosts = useMemo(() => {
+    if (selectedCategory === 'All') {
+      return blogPosts
     }
-  ]
+    return blogPosts.filter((post) => post.category === selectedCategory)
+  }, [selectedCategory])
+
+  const getCategoryCount = (cat) => {
+    if (cat === 'All') return blogPosts.length
+    return blogPosts.filter((post) => post.category === cat).length
+  }
 
   return (
     <>
       <Helmet>
-        <title>Blogs - Bird Aviary | Bird Articles & Insights</title>
-        <meta name="description" content="Read latest articles, insights, and stories about birds, bird migration, care tips, and conservation efforts." />
-        <meta name="keywords" content="bird blog, bird articles, bird migration, bird care tips, bird conservation" />
+        <title>Blogs - HK Aviary BD | Bird Articles &amp; Insights</title>
+        <meta
+          name="description"
+          content="Read practical guides on lovebird mutations, genetics, seasonal care in Bangladesh, breeding routines, and championship stories from HK Aviary BD."
+        />
+        <meta
+          name="keywords"
+          content="bird blog, lovebird mutations, parblue opaline genetics, bird care tips bangladesh, HK Aviary BD"
+        />
       </Helmet>
-      <div className="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
-        <div className="text-center mb-12 md:mb-16">
-          {loading ? (
-            <div className="space-y-4">
-              <div className="h-10 md:h-12 lg:h-14 bg-gray-300 rounded w-56 md:w-72 mx-auto animate-pulse"></div>
-              <div className="h-5 bg-gray-300 rounded w-3/4 mx-auto animate-pulse"></div>
-            </div>
-          ) : (
-            <>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-extrabold text-black mb-4 md:mb-6">Bird Blog</h1>
-              <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-2xl mx-auto px-4">
-              Inspiring stories and expert insights from the fascinating world of birds.
+
+      <div className="bg-[#FAF9F6] min-h-screen">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
+          {/* Header */}
+          <Reveal>
+            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+              <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#C86D51] font-semibold mb-3">
+                <FaBookOpen className="w-3.5 h-3.5" />
+                <span>Aviculture Journal</span>
+              </div>
+              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#141C19] tracking-tight mb-4">
+                Bird Blog &amp; Care Guides
+              </h1>
+              <p className="text-base sm:text-lg text-[#4A5550] leading-relaxed">
+                Practical notes on lovebird genetics, seasonal care in Dhaka, healthy breeding routines, and championship milestones.
               </p>
-            </>
-          )}
-        </div>
-        
-        {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            <SkeletonLoader type="blog" count={3} />
-          </div>
-        ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {blogPosts.map((post, index) => (
-            <article 
-              key={index} 
-              className="group bg-white rounded shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden"
-            >
-              <div className="h-48 relative overflow-hidden">
-                <img 
-                  src={post.image} 
-                  alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-all duration-300"></div>
-                <div className="absolute bottom-4 right-4 text-white text-sm font-medium bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full">
-                  {post.date}
-                </div>
-              </div>
-              <div className="p-5 md:p-6">
-                <h2 className="text-lg md:text-xl lg:text-2xl font-bold text-black mb-3 md:mb-4 line-clamp-2">
-                  {post.title}
-                </h2>
-                <p className="text-sm md:text-base lg:text-lg text-gray-600 mb-5 md:mb-6 leading-relaxed line-clamp-3">
-                  {post.excerpt}
-                </p>
-                <Link 
-                  to={`/blog/${post.id}`}
-                  className="inline-flex items-center text-sm md:text-base text-blue-600 hover:text-orange-500 font-semibold group-hover:gap-2 transition-all duration-300"
+            </div>
+          </Reveal>
+
+          {/* Category Filter Pills */}
+          <Reveal>
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10 md:mb-14">
+              {BLOG_CATEGORIES.map((category) => {
+                const isActive = selectedCategory === category
+                const count = getCategoryCount(category)
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    onClick={() => setSelectedCategory(category)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-colors duration-200 cursor-pointer ${
+                      isActive
+                        ? 'bg-[#C86D51] border-[#C86D51] text-white'
+                        : 'bg-white border-[#E8E3DA] text-[#4A5550] hover:border-[#C86D51]/60 hover:text-[#141C19]'
+                    }`}
+                  >
+                    <span>{category}</span>
+                    <span
+                      className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full tabular-nums ${
+                        isActive
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#FAF9F6] text-[#4A5550]'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </Reveal>
+
+          {/* Curated Article Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-7">
+            {filteredPosts.map((post, index) => (
+              <Reveal key={post.id} delay={Math.min(index * 55, 220)}>
+                <article
+                  onClick={() => setActiveArticle(post)}
+                  className="group bg-white rounded-2xl border border-[#E8E3DA] hover:border-[#C86D51]/70 transition-all duration-300 hover:-translate-y-1 overflow-hidden flex flex-col h-full cursor-pointer"
                 >
-                  Read More
-                  <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
-                </Link>
-              </div>
-            </article>
-          ))}
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#F3EFE8]">
+                    <img
+                      src={post.image}
+                      alt={post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141C19]/45 via-transparent to-transparent" />
+                    <div className="absolute bottom-3.5 right-3.5 font-mono text-[11px] font-medium text-[#FAF9F6] bg-[#141C19]/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 rounded-full">
+                      {post.date}
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col flex-grow">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] font-semibold px-2.5 py-1 rounded-full bg-[#1E4D3B]/10 text-[#1E4D3B]">
+                        {post.category}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        {post.nfs && (
+                          <span className="font-mono text-[10px] uppercase tracking-[0.1em] font-semibold px-2 py-0.5 rounded-full bg-[#C86D51]/12 text-[#B05A40]">
+                            NFS
+                          </span>
+                        )}
+                        <span className="font-mono text-[11px] text-[#4A5550]">
+                          {post.readingTime}
+                        </span>
+                      </div>
+                    </div>
+
+                    <h2 className="font-heading text-xl font-bold text-[#141C19] mb-2.5 line-clamp-2 group-hover:text-[#C86D51] transition-colors">
+                      {post.title}
+                    </h2>
+
+                    <p className="text-sm sm:text-[15px] text-[#4A5550] mb-6 leading-relaxed line-clamp-3 flex-grow">
+                      {post.excerpt}
+                    </p>
+
+                    <div className="pt-4 border-t border-[#E8E3DA] flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setActiveArticle(post)
+                        }}
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#141C19] group-hover:text-[#C86D51] transition-colors duration-200 cursor-pointer"
+                      >
+                        <span>Read More</span>
+                        <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
+                      </button>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
-        )}
       </div>
-      </div>
+
+      <BlogArticleModal post={activeArticle} onClose={() => setActiveArticle(null)} />
     </>
   )
 }
 
 export default Blogs
-

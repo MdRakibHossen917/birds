@@ -8,23 +8,22 @@ function PrivacyPolicy() {
         <meta name="description" content="Read our privacy policy to understand how we collect, use, and protect your personal information at HK Aviary BD." />
         <meta name="keywords" content="privacy policy, data protection, privacy, user data, personal information" />
       </Helmet>
-      <div className="bg-gradient-to-br from-gray-50 to-blue-50 min-h-screen py-16">
+      <div className="bg-[#FAF9F6] min-h-screen py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <div className="inline-block mb-4">
-              <span className="text-5xl">🔒</span>
-            </div>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-black mb-4">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#C86D51] font-semibold mb-3">
+              Legal &amp; Trust
+            </p>
+            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#141C19] tracking-tight mb-4">
               Privacy Policy
             </h1>
-            <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-orange-500 mx-auto mb-4"></div>
-            <p className="text-sm sm:text-base md:text-lg text-gray-600">
+            <p className="font-mono text-xs sm:text-sm text-[#4A5550]">
               Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
             </p>
           </div>
 
-          <div className="bg-white rounded shadow-xl p-8 md:p-12 border border-gray-100">
-            <div className="prose prose-lg max-w-none">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 md:p-12 border border-[#E8E3DA] text-[#4A5550]">
+            <div className="max-w-none space-y-8 [&_h2]:font-heading [&_h2]:text-[#141C19] [&_p]:text-[#4A5550] [&_li]:text-[#4A5550] [&_strong]:text-[#141C19]">
               
               <section className="mb-8">
                 <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-black mb-4">1. Introduction</h2>
